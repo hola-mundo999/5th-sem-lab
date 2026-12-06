@@ -1,0 +1,13 @@
+GENERATE 6,2         
+QUEUE ClerkQueue     
+SEIZE Clerk          
+DEPART ClerkQueue    
+ADVANCE 8,2          
+RELEASE Clerk        
+QUEUE StorekeeperQueue 
+SEIZE Storekeeper      
+DEPART StorekeeperQueue 
+ADVANCE 6,3            
+RELEASE Storekeeper    
+TERMINATE 1           
+START 100

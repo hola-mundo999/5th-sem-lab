@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comprehensive Registration Form</title>
+</head>
+<body>
+
+<h1>Complete Registration Form</h1>
+
+<form action="#" method="post">
+    <!-- Text -->
+    Name: <input type="text" name="name" placeholder="Full Name" required maxlength="50"><br><br>
+    
+    <!-- Password -->
+    Password: <input type="password" name="password" required minlength="6"><br><br>
+    
+    <!-- Email -->
+    Email: <input type="email" name="email" required placeholder="example@mail.com"><br><br>
+    
+    <!-- Number -->
+    Age: <input type="number" name="age" min="10" max="100"><br><br>
+    
+    <!-- Date -->
+    Date of Birth: <input type="date" name="dob" required><br><br>
+    
+    <!-- Radio -->
+    Gender:
+    <input type="radio" name="gender" value="male" required> Male
+    <input type="radio" name="gender" value="female" required> Female<br><br>
+    
+    <!-- Checkbox -->
+    Hobbies:
+    <input type="checkbox" name="hobby" value="coding"> Coding
+    <input type="checkbox" name="hobby" value="sleeping"> Sleeping
+    <input type="checkbox" name="hobby" value="art"> Arts<br><br>
+    
+    <!-- File -->
+    Upload Photo: <input type="file" name="photo" accept="image/*"><br><br>
+    
+    <!-- Range -->
+    Experience (years): <input type="range" name="experience" min="0" max="20"><br><br>
+    
+    <!-- Color -->
+    Favorite Color: <input type="color" name="favcolor"><br><br>
+    
+    <!-- Hidden -->
+    <input type="hidden" name="formID" value="12345">
+    
+    <!-- Textarea -->
+    Address:<br>
+    <textarea name="address" rows="4" cols="30" placeholder="Enter your address" required></textarea><br><br>
+    
+    <!-- Submit -->
+    <input type="submit" value="Register">
+</form>
+
+</body>
+</html>

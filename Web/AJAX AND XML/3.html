@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>XML Tree Manipulation</h2>
+    <button onclick="manipulateXML()">Manipulate XML</button>
+    
+    <h3>Original XML:</h3>
+    <pre id="origXml" style="background:#eee; padding:10px;"></pre>
+    
+    <h3>Modified XML:</h3>
+    <pre id="modXml" style="background:#eef; padding:10px;"></pre>
+
+    <script>
+        //initial XML
+        let xmlString = `
+            <library>
+                <book id="1">
+                    <title>Karnali Blues</title>
+                    <author>Buddhisagar</author>
+                </book>
+                <book id="2">
+                    <title>Seto Dharati</title>
+                    <author>Amar Nyaupane</author>
+                </book>
+            </library>
+        `;
+
+        let parser = new DOMParser();
+        let xmlDoc = parser.parseFromString(xmlString, "application/xml");
+        let serializer = new XMLSerializer();
+
+        // Original XML show garney
+        document.getElementById('origXml').textContent = serializer.serializeToString(xmlDoc);
+
+        function manipulateXML() {
+            //Attribute modify garney
+            let firstBook = xmlDoc.getElementsByTagName("book")[0];
+            firstBook.setAttribute("id", "99");
+
+            //New element add garney
+            let newElement = xmlDoc.createElement("year");
+            newElement.textContent = "1997";
+            firstBook.appendChild(newElement);
+
+            //Element remove garney
+            let secondBook = xmlDoc.getElementsByTagName("book")[1];
+            xmlDoc.documentElement.removeChild(secondBook);
+
+            // Modified XML show garney
+            document.getElementById('modXml').textContent = serializer.serializeToString(xmlDoc);
+            
+            alert("XML dynamically manipulated!");
+        }
+    </script>
+</body>
+</html>

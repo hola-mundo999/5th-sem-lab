@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Form Data</h2>
+    <form id="userForm">
+        Name: <input type="text" id="uname" required><br><br>
+        Email: <input type="email" id="uemail" required><br><br>
+        Address: <input type="text" id="uaddress" required><br><br>
+        <button type="submit">Generate XML</button>
+    </form>
+
+    <br>
+    <textarea id="xmlOutput" rows="8" cols="50" readonly style="font-family:monospace;"></textarea>
+
+    <script>
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault(); //page reload huna bata prevent garxa
+
+            let name = document.getElementById('uname').value;
+            let email = document.getElementById('uemail').value;
+            let address = document.getElementById('uaddress').value;
+
+            // XML string generate garxa
+            let xmlString = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+            xmlString += `<user>\n`;
+            xmlString += `    <name>${name}</name>\n`;
+            xmlString += `    <email>${email}</email>\n`;
+            xmlString += `    <address>${address}</address>\n`;
+            xmlString += `</user>`;
+
+            document.getElementById('xmlOutput').value = xmlString;
+        });
+    </script>
+</body>
+</html>

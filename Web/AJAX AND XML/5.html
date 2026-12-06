@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Querying XML Dataset</h2>
+    <p>Finding all Book Titles using XPath.</p>
+
+    <button onclick="executeXPath()">Find All Book Titles</button>
+    <br><br>
+
+    <ul id="results"></ul>
+
+    <script>
+        function executeXPath() {
+            let xhttp = new XMLHttpRequest();
+            xhttp.open("GET", "books.xml", false);
+            xhttp.send("");
+            let xmlDoc = xhttp.responseXML;
+
+            // Xpath use garney
+            let xpathExpression = "/books/book/title";
+            let resultsList = document.getElementById("results");
+            resultsList.innerHTML = ""; 
+
+            if (xmlDoc.evaluate) {
+                let nodes = xmlDoc.evaluate(xpathExpression, xmlDoc, null, XPathResult.ANY_TYPE, null);
+                let result = nodes.iterateNext();
+                while (result) {
+                    let li = document.createElement("li");
+                    li.textContent = result.childNodes[0].nodeValue;
+                    resultsList.appendChild(li);
+                    result = nodes.iterateNext();
+                }
+            } else if (window.ActiveXObject) {
+                xmlDoc.setProperty("SelectionLanguage", "XPath");
+                let nodes = xmlDoc.selectNodes(xpathExpression);
+                for (let i = 0; i < nodes.length; i++) {
+                    let li = document.createElement("li");
+                    li.textContent = nodes[i].childNodes[0].nodeValue;
+                    resultsList.appendChild(li);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration Form</title>
+</head>
+<body>
+
+<h1>User Registration</h1>
+
+<!-- Form groups all input elements together -->
+<form action="#" method="post">
+    First Name: <input type="text" name="firstName" required><br><br>
+    Last Name: <input type="text" name="lastName" required><br><br>
+    Email: <input type="email" name="email" required><br><br>
+    Password: <input type="password" name="password" required><br><br>
+
+    Gender:
+    <input type="radio" name="gender" value="male" required> Male
+    <input type="radio" name="gender" value="female" required> Female<br><br>
+
+    Hobbies:
+    <input type="checkbox" name="hobby" value="coding"> Coding
+    <input type="checkbox" name="hobby" value="sleeping"> Sleeping<br><br>
+
+    Country:
+    <select name="country" required>
+        <option value="">Select Country</option>
+        <option value="Nepal">Nepal</option>
+        <option value="Japan">Japan</option>
+        <option value="China">China</option>
+    </select><br><br>
+
+    <input type="submit" value="Register">
+</form>
+
+</body>
+</html>

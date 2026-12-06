@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<books>
+    <book id="b1">
+        <title>I don't love you anymore</title>
+        <author>Rithvik Singh</author>
+        <year>2024</year>
+    </book>
+    <book id="b2">
+        <title>China Harayeko Manchhe</title>
+        <author>Hari Bansha Acharya</author>
+        <year>2013</year>
+    </book>
+    <book id="b3">
+        <title>The Barefoot Surgeon</title>
+        <author>Ali Gripper</author>
+        <year>2019</year>
+    </book>
+</books>

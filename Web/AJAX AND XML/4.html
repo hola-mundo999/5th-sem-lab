@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Transform XML to HTML using XSLT</h2>
+  
+    <button onclick="loadXMLDoc()">Transform & Display Products Table</button>
+    <br><br>
+    
+    <div id="transformedArea"></div>
+
+    <script>
+        function loadXMLDoc() {
+            // Load XML
+            let xhttpXML = new XMLHttpRequest();
+            xhttpXML.open("GET", "products.xml", false);
+            xhttpXML.send("");
+            let xml = xhttpXML.responseXML;
+
+            // Load XSLT
+            let xhttpXSL = new XMLHttpRequest();
+            xhttpXSL.open("GET", "products.xsl", false);
+            xhttpXSL.send("");
+            let xsl = xhttpXSL.responseXML;
+
+            // Transform
+            if (window.ActiveXObject || xhttpXML.responseType == "msxml-document") { 
+                let ex = xml.transformNode(xsl);
+                document.getElementById("transformedArea").innerHTML = ex;
+            } else if (document.implementation && document.implementation.createDocument) { 
+                let xsltProcessor = new XSLTProcessor();
+                xsltProcessor.importStylesheet(xsl);
+                let resultDocument = xsltProcessor.transformToFragment(xml, document);
+                
+                // Clear and append
+                document.getElementById("transformedArea").innerHTML = "";
+                document.getElementById("transformedArea").appendChild(resultDocument);
+            }
+        }
+    </script>
+</body>
+</html>

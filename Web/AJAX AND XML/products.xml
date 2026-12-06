@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+    <product category="electronics">
+        <name>Laptop</name>
+        <price>1200</price>
+    </product>
+    <product category="clothing">
+        <name>T-Shirt</name>
+        <price>25</price>
+    </product>
+    <product category="books">
+        <name>Python Guide</name>
+        <price>45</price>
+    </product>
+</products>
